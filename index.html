@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bluestock - IPO Calculator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">Bluestock</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">IPO</a>
+      <a href="#" class="active">Calculator</a>
+      <a href="#">Markets</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <h1>IPO Investment Calculator</h1>
+      <p>Find out how much you need to invest and how many lots you can apply for.</p>
+    </div>
+
+    <div class="calculator-layout">
+
+      <!-- LEFT: Input form -->
+      <div class="card input-card">
+        <h2 class="card-title">Enter Details</h2>
+
+        <div class="form-group">
+          <label for="ipo-select">Select IPO</label>
+          <select id="ipo-select">
+            <option value="">-- Loading IPOs... --</option>
+          </select>
+          <span class="hint" id="ipo-status"></span>
+        </div>
+
+        <div class="ipo-info" id="ipo-info" style="display:none">
+          <div class="info-row">
+            <span class="info-label">Price Band</span>
+            <span class="info-value" id="info-price">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Lot Size</span>
+            <span class="info-value" id="info-lot">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Open Date</span>
+            <span class="info-value" id="info-open">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Close Date</span>
+            <span class="info-value" id="info-close">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Issue Size</span>
+            <span class="info-value" id="info-size">-</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label for="budget-input">Your Budget (Rs.)</label>
+          <div class="input-with-prefix">
+            <span class="prefix">Rs.</span>
+            <input type="number" id="budget-input" placeholder="e.g. 15000" min="0" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lots-input">Number of Lots (optional)</label>
+          <input type="number" id="lots-input" placeholder="e.g. 2" min="1" />
+          <span class="hint">Leave empty to calculate from budget</span>
+        </div>
+
+        <div class="form-group">
+          <label>Apply at Price</label>
+          <div class="price-toggle">
+            <button class="toggle-btn active" id="btn-upper" onclick="setPriceType('upper')">Upper Band (recommended)</button>
+            <button class="toggle-btn" id="btn-lower" onclick="setPriceType('lower')">Lower Band</button>
+          </div>
+        </div>
+
+        <button class="calculate-btn" onclick="calculate()">Calculate</button>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="card result-card" id="result-card">
+        <div class="result-placeholder" id="result-placeholder">
+          <div class="placeholder-icon">Rs.</div>
+          <p>Select an IPO and enter your budget to see the calculation.</p>
+        </div>
+
+        <div class="result-content" id="result-content" style="display:none">
+
+          <div class="result-header" id="result-header">
+            <h2 id="result-company">Company Name</h2>
+            <span class="status-badge" id="result-status">open</span>
+          </div>
+
+          <!-- Main result box -->
+          <div class="result-main" id="result-main">
+            <div class="result-big">
+              <span class="result-big-label">Amount to Block (UPI)</span>
+              <span class="result-big-value" id="result-amount">Rs. 0</span>
+            </div>
+          </div>
+
+          <!-- Breakdown -->
+          <div class="breakdown">
+            <div class="breakdown-row">
+              <span>Lots Applying</span>
+              <span id="res-lots">-</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Shares per Lot</span>
+              <span id="res-lot-size">-</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Total Shares</span>
+              <span id="res-shares">-</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Price per Share</span>
+              <span id="res-price">-</span>
+            </div>
+            <div class="breakdown-row total-row">
+              <span>Total Amount</span>
+              <span id="res-total">-</span>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div class="category-box" id="category-box">
+            <div class="category-label">Investor Category</div>
+            <div class="category-value" id="category-value">Retail Individual Investor (RII)</div>
+            <div class="category-desc" id="category-desc"></div>
+          </div>
+
+          <!-- Budget check -->
+          <div class="budget-check" id="budget-check" style="display:none">
+            <div class="budget-check-inner" id="budget-check-inner"></div>
+          </div>
+
+          <!-- Lot options -->
+          <div class="lot-options" id="lot-options">
+            <h3>Lot Options</h3>
+            <div class="lot-grid" id="lot-grid"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>This calculator is for informational purposes only. Not financial advice.</p>
+    <p style="margin-top:4px">&copy; 2026 Bluestock Fintech.</p>
+  </footer>
+
+  <script src="js/ipoData.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
